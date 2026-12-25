@@ -1,0 +1,10 @@
+{
+  "name": "gate-ledger",
+  "version": "1.0.0",
+  "description": "Attendance that survives a bad network: append-only ledger, request IDs and an offline outbox",
+  "type": "module",
+  "exports": { "./ledger": "./src/ledger.js", "./outbox": "./src/outbox.js" },
+  "scripts": { "test": "node --test", "demo": "node src/demo.js" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

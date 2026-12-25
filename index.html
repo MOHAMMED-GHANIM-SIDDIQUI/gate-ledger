@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-repo="gate-ledger">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gate ledger</title>
+<meta name="description" content="Run a full factory day on a broken network. Every tap is saved once, and nobody is lost or counted twice.">
+<meta property="og:title" content="Gate ledger">
+<meta property="og:description" content="Run a full factory day on a broken network. Every tap is saved once.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohammed-ghanim-siddiqui.github.io/gate-ledger/">
+<meta property="og:image" content="https://mohammed-ghanim-siddiqui.github.io/gate-ledger/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="preload" href="site/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/base.css">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><b>Gate ledger</b><a href="https://github.com/MOHAMMED-GHANIM-SIDDIQUI/gate-ledger">Code on GitHub</a></header>
+<main>
+<section class="intro">
+  <h1>Nobody is lost. Nobody is counted twice.</h1>
+  <p class="lead">A guard taps a name as each worker walks in. The phone's signal is terrible. Run the day, make the network as bad as you like, and compare the taps with the ledger.</p>
+
+  <div class="pane gate" id="gate">
+    <div class="scene" id="scene" aria-hidden="true"></div>
+    <div class="controls">
+      <button type="button" id="run" class="go">Run the day</button>
+      <button type="button" id="again">Start over</button>
+      <label>Requests that never arrive, <span id="lostv">30</span>%<input type="range" id="lost" min="0" max="60" step="5" value="30"></label>
+      <label>Answers that never come back, <span id="silentv">30</span>%<input type="range" id="silent" min="0" max="60" step="5" value="30"></label>
+    </div>
+    <dl class="counts" aria-live="off">
+      <div><dt>Taps by the guard</dt><dd id="c-taps">0</dd></div>
+      <div class="hit"><dt>Entries in this ledger</dt><dd id="c-saved">0</dd></div>
+      <div><dt>Waiting on the phone</dt><dd id="c-wait">0</dd></div>
+      <div><dt>Entries without request IDs</dt><dd id="c-naive">0</dd></div>
+    </dl>
+    <p id="verdict" class="verdict" aria-live="polite">The day starts at eight.</p>
+  </div>
+
+  <div class="board">
+    <div class="boardhead"><h2>The day, drawn from the ledger</h2><p class="key"><span class="k in">At work</span><span class="k wait">Tapped, not confirmed yet</span><span class="k open">No exit recorded</span></p></div>
+    <div class="scroll"><svg id="chart" role="img" aria-label="Timeline of who was at work and when"></svg></div>
+  </div>
+</section>
+
+<section class="fix">
+  <div>
+    <h2>Someone always forgets to tap out</h2>
+    <p class="lead">The ledger does not guess. It shows the person as still inside until HR adds the exit, with a name and a reason. The added entry is marked, so anyone can tell it apart from a tap.</p>
+  </div>
+  <div class="pane" id="fixbox"><p>Run the day to its end, then come back here.</p></div>
+</section>
+
+<section>
+  <h2>Why it holds</h2>
+  <div class="how">
+    <div><h3>The ID is made at the tap</h3><p>Every tap gets its own request ID before anything is sent. Sending it five times is the same as sending it once.</p></div>
+    <div><h3>The phone keeps it until told</h3><p>No answer means "maybe saved". The entry stays on the phone and goes again, so the guard never has to wait or wonder.</p></div>
+    <div><h3>Nothing is edited</h3><p>The ledger only grows. A correction or an added entry says who made it and why, and the original stays.</p></div>
+    <div><h3>Missing is not zero</h3><p>No exit means "still inside", never "worked zero hours". A person decides what really happened.</p></div>
+  </div>
+</section>
+</main>
+</div>
+<script type="module" src="site/app.js"></script>
+<script type="module" src="site/series.js"></script>
+</body>
+</html>
