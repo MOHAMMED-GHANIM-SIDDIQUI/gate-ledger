@@ -74,7 +74,7 @@ function reset() {
   state = { ledger, net, outbox, taps: plannedTaps(4), next: 0, minute: OPEN, timer: null, done: false };
   $("run").textContent = "Run the day";
   $("run").disabled = false;
-  $("fixbox").innerHTML = "<p>Run the day to its end, then come back here.</p>";
+  $("fixbox").innerHTML = "<p>Run the full day to see an example here.</p>";
   $("verdict").textContent = "The day starts at eight.";
   draw();
 }
@@ -114,7 +114,7 @@ function finish() {
   $("run").textContent = "Run another day";
   const taps = s.taps.length;
   const extra = s.net.stats.arrived - taps;
-  $("verdict").innerHTML = `<strong>${taps} taps, ${s.ledger.events().length} entries.</strong> The phone sent ${s.net.stats.sends} times to get them through. ${extra > 0 ? `Without request IDs the ledger would hold ${extra} entries that never happened.` : "Turn up the lost answers to see why request IDs matter."}`;
+  $("verdict").innerHTML = `<strong>${taps} taps, ${s.ledger.events().length} entries.</strong> The phone made ${s.net.stats.sends} upload attempts. ${extra > 0 ? `Without request IDs there would be ${extra} duplicate entries.` : "Increase the lost responses to see the effect of request IDs."}`;
   showFix();
 }
 
@@ -129,7 +129,7 @@ function draw() {
   $("c-wait").textContent = waiting.length;
   $("c-naive").textContent = s.net.stats.arrived;
   $("time").textContent = clock(s.minute);
-  if (s.next && !s.done) $("verdict").textContent = waiting.length ? `No answer yet for ${waiting.length}. The phone keeps them and tries again.` : "Everything tapped so far is in the ledger, once.";
+  if (s.next && !s.done) $("verdict").textContent = waiting.length ? `Waiting for confirmation on ${waiting.length}. They will be sent again.` : "All entries so far have been saved once.";
   $("arm").setAttribute("transform", $("people").childElementCount ? "rotate(-72 526 176)" : "");
   $("queue").innerHTML = waiting.slice(0, 12).map((_, i) => `<rect x="${13 + (i % 3) * 19}" y="${16 + Math.floor(i / 3) * 20}" width="14" height="14" rx="2"/>`).join("");
   $("qtext").textContent = waiting.length ? `${waiting.length}` : s.next ? "OK" : "";
@@ -183,7 +183,7 @@ function showFix() {
     const [h, m] = $("fixtime").value.split(":").map(Number);
     const at = START + (h * 60 + m) * 60_000;
     if (at <= row.openSince) return ($("fixmsg").textContent = "The exit has to be after the entry.");
-    if (!$("fixwhy").value.trim()) return ($("fixmsg").textContent = "Add a reason first. The ledger will not take an added entry without one.");
+    if (!$("fixwhy").value.trim()) return ($("fixmsg").textContent = "Please add a reason. It is required for entries added by hand.");
     state.ledger.add({ requestId: "hr-exit", workerId: row.worker.id, direction: "out", at, reason: $("fixwhy").value }, hr);
     const now = state.ledger.day(DATE, hr).find((r) => r.worker.id === row.worker.id);
     const trail = state.ledger.events().filter((e) => e.workerId === row.worker.id);
