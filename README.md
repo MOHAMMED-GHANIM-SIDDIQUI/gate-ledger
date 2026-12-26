@@ -65,7 +65,7 @@ The tests simulate a full day with 40% of requests and 40% of responses lost, an
 
 ## Related work
 
-The attendance app I built for Birkan covers 102 workers in 11 departments and has 136 automated tests. This repository is a smaller, separate version.
+The attendance app I built for Birkan covers about 100 workers and has 136 automated tests. This repository is a smaller, separate version.
 
 ## Limitations
 
