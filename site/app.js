@@ -21,12 +21,12 @@ $("scene").innerHTML = `<svg viewBox="0 0 1200 270">
 <path d="M0 232h1200v38H0z" fill="var(--ink)" opacity=".22"/>
 <g id="people"></g>
 <g fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"><path d="M520 232V104h118v128"/><path id="arm" d="M526 176h92" stroke="var(--amber)" stroke-width="9"/></g>
-<text x="579" y="92" text-anchor="middle" style="font:700 26px Archivo,sans-serif" fill="var(--ink)">Gate 1</text>
-<g transform="translate(402 74)"><rect width="78" height="136" rx="13" fill="var(--paper)" stroke="var(--ink)" stroke-width="5"/><g id="queue" fill="var(--amber)"></g><text id="qtext" x="39" y="122" text-anchor="middle" style="font:700 19px Archivo,sans-serif" fill="var(--ink)"></text></g>
+<text x="579" y="92" text-anchor="middle" style="font:700 26px Anek,sans-serif" fill="var(--ink)">Gate 1</text>
+<g transform="translate(402 74)"><rect width="78" height="136" rx="13" fill="var(--paper)" stroke="var(--ink)" stroke-width="5"/><g id="queue" fill="var(--amber)"></g><text id="qtext" x="39" y="122" text-anchor="middle" style="font:700 19px Anek,sans-serif" fill="var(--ink)"></text></g>
 <g id="signal" transform="translate(414 24)" fill="var(--ink)"><rect x="0" y="24" width="9" height="14"/><rect x="14" y="16" width="9" height="22"/><rect x="28" y="8" width="9" height="30"/><rect x="42" y="0" width="9" height="38"/></g>
-<g transform="translate(1000 64)"><rect width="138" height="126" rx="4" fill="var(--deep)"/><g id="pages" stroke="var(--on-deep)" stroke-width="5" stroke-linecap="round"></g><text x="69" y="112" text-anchor="middle" style="font:700 21px Archivo,sans-serif" fill="var(--on-deep)">Ledger</text></g>
+<g transform="translate(1000 64)"><rect width="138" height="126" rx="4" fill="var(--deep)"/><g id="pages" stroke="var(--on-deep)" stroke-width="5" stroke-linecap="round"></g><text x="69" y="112" text-anchor="middle" style="font:700 21px Anek,sans-serif" fill="var(--on-deep)">Ledger</text></g>
 <g id="packets"></g>
-<text id="time" x="1138" y="44" text-anchor="end" style="font:760 34px Archivo,sans-serif;font-stretch:112%" fill="var(--ink)">08:00</text></svg>`;
+<text id="time" x="1138" y="44" text-anchor="end" style="font:800 40px Anek,sans-serif;font-stretch:78%" fill="var(--ink)">08:00</text></svg>`;
 const NS = "http://www.w3.org/2000/svg";
 const node = (parent, html, life) => {
   const g = document.createElementNS(NS, "g");

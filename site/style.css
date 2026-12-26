@@ -7,15 +7,15 @@ h1{max-width:19ch}
 @media (max-width:860px){.controls{grid-template-columns:1fr 1fr}.controls label{grid-column:1/-1}}
 .counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr));gap:6px;margin:.6rem 0 0;padding:0 clamp(1rem,2.4vw,1.75rem)}
 @media (max-width:480px){.counts{grid-template-columns:1fr 1fr}}
-.counts div{background:color-mix(in srgb,var(--paper) 55%,transparent);padding:.75rem .9rem;border-radius:3px;display:flex;flex-direction:column;justify-content:space-between}
-.counts dt{line-height:1.25}.counts dd{margin:.25rem 0 0;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1;font-weight:760;font-stretch:112%;font-variant-numeric:tabular-nums}
+.counts div{background:color-mix(in srgb,var(--paper) 55%,transparent);padding:.75rem .9rem;border-radius:0;display:flex;flex-direction:column;justify-content:space-between}
+.counts dt{line-height:1.25}.counts dd{margin:.25rem 0 0;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1;font-weight:800;font-stretch:78%;font-variant-numeric:tabular-nums}
 .counts .hit{background:var(--deep);color:var(--on-deep)}
 .verdict{margin:0;padding:1rem clamp(1rem,2.4vw,1.75rem) 1.4rem;font-size:1.15rem;min-height:4.2rem}
 .board{margin-top:2.2rem}.boardhead{display:flex;flex-wrap:wrap;gap:.6rem 2rem;align-items:baseline;justify-content:space-between;margin-bottom:.8rem}.boardhead h2{font-size:1.5rem}
 .key{margin:0;display:flex;flex-wrap:wrap;gap:.3rem 1.3rem}.k{display:flex;align-items:center;gap:.5rem}.k::before{content:"";width:1.5rem;height:.7rem;background:var(--ink)}
 .k.wait::before{width:.8rem;height:.8rem;border-radius:50%;background:var(--amber)}.k.open::before{background:repeating-linear-gradient(90deg,var(--ink) 0 5px,transparent 5px 9px)}
 #chart{display:block;width:100%;min-width:680px;height:auto}
-#chart text{font:500 15px Archivo,sans-serif;fill:var(--ink)}#chart .hour{fill:var(--soft)}
+#chart text{font:500 15px Anek,sans-serif;fill:var(--ink)}#chart .hour{fill:var(--soft)}
 #chart .bar{fill:var(--ink)}#chart .openbar{fill:none;stroke:var(--ink);stroke-width:9;stroke-dasharray:6 5}#chart .pend{fill:var(--amber)}#chart .now{stroke:var(--amber);stroke-width:3}
 #chart .fixed{fill:var(--edge)}
 .fix{display:grid;gap:clamp(1.2rem,4vw,3rem);align-items:start}@media (min-width:860px){.fix{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
@@ -25,3 +25,6 @@ h1{max-width:19ch}
 @keyframes walk{from{transform:translateX(var(--from))}to{transform:translateX(var(--to))}}
 @keyframes leg{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
 .packet{animation:fly .55s ease-in both}@keyframes fly{to{transform:translate(var(--dx),var(--dy));opacity:var(--end,1)}}
+
+/* The chart sits on the dark cover, so it brings its own light ink. */
+.intro .board{--ink:#f0f2ff;--soft:#bcc5f2;--rule:rgba(240,242,255,.26);--faint:rgba(240,242,255,.13);--edge:#8ea0ff;--green:#4f9a78;--blue:#4b67cf;--clear:#4b67cf;--frost:#262c7c;--deep:#8ea0ff;--ground:#12164a;color:#f0f2ff}
