@@ -2,6 +2,8 @@
 
 Attendance tracking for a factory gate with a weak network connection. Entries are saved on the phone first and uploaded in the background, without creating duplicates.
 
+This is a smaller public version of the attendance app I built for Birkan Engineering. A [recording of the actual app](https://mohammed-ghanim-siddiqui.github.io/#gate) with sample workers is on my portfolio.
+
 **[Live demo](https://mohammed-ghanim-siddiqui.github.io/gate-ledger/)** &nbsp; [![Tests](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/gate-ledger/actions/workflows/tests.yml/badge.svg)](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/gate-ledger/actions/workflows/tests.yml)
 
 <a href="https://mohammed-ghanim-siddiqui.github.io/gate-ledger/"><picture><source media="(prefers-color-scheme: dark)" srcset="images/demo-dark.gif"><img src="images/demo.gif" width="100%" alt="A simulated day at a factory gate. Entries wait on the phone and are saved to the ledger once"></picture></a>
